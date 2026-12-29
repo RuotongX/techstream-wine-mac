@@ -1,0 +1,19 @@
+(version 1)
+(allow default)
+; Techstream does not need the network to talk to a car. TSW_NETWORK=1 starts it without this sandbox.
+(deny network-outbound (remote ip "*:*"))
+(deny network-bind (local ip "*:*"))
+(deny network-inbound (local ip "*:*"))
+; No access to personal files.
+(deny file-read* file-write*
+  (subpath (string-append (param "HOME") "/Desktop"))
+  (subpath (string-append (param "HOME") "/Documents"))
+  (subpath (string-append (param "HOME") "/Downloads"))
+  (subpath (string-append (param "HOME") "/Pictures"))
+  (subpath (string-append (param "HOME") "/Movies"))
+  (subpath (string-append (param "HOME") "/Music"))
+  (subpath (string-append (param "HOME") "/.ssh"))
+  (subpath (string-append (param "HOME") "/Library/Keychains"))
+  (subpath (string-append (param "HOME") "/Library/Mail"))
+  (subpath (string-append (param "HOME") "/Library/Messages"))
+  (subpath (string-append (param "HOME") "/Library/Mobile Documents")))

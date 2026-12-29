@@ -1,0 +1,29 @@
+name: build
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  dlls:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -q && sudo apt-get install -yq gcc-mingw-w64-i686 gcc-mingw-w64-x86-64
+      - run: bash build/wow64cpu.sh
+      - run: bash build/mvci32.sh
+      - run: x86_64-w64-mingw32-gcc --version | head -1; i686-w64-mingw32-gcc -O1 -static -s -o out/rosetta_test.exe tools/rosetta_test.c
+      - run: bash build/check.sh out
+      - run: cd out && sha256sum MVCI32.dll wow64cpu.dll rosetta_test.exe > SHA256SUMS && cat SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with: { name: dlls, path: out/ }
+      - if: startsWith(github.ref, 'refs/tags/')
+        run: gh release create "$GITHUB_REF_NAME" out/* --title "$GITHUB_REF_NAME" --notes "Built by GitHub Actions from this commit. MVCI32.dll is GPL-3.0 (source - github.com/RuotongX/rmvci), wow64cpu.dll is LGPL-2.1-or-later (Wine 11.23 plus patches/wow64cpu-rosetta.patch)."
+        env: { GH_TOKEN: "${{ github.token }}" }
+  scripts:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: shellcheck -x -S warning scripts/*.sh build/*.sh
