@@ -22,6 +22,7 @@ Using an AI agent? Point it at [AGENTS.md](AGENTS.md).
 | Lexus IS300h (AVE30), Mini-VCI cable, M1 MacBook Air, macOS 26.3 | Connects, reads trouble codes and live data |
 | Tire-pressure sensor ID registration on that car | Works. It fails with this cable's own driver design, see [below](#tire-pressure-sensor-id-registration) |
 | These scripts, from nothing, with the Techstream 18.00.008 installer | Installs, loads the driver, reaches the main window and its registration dialog |
+| The released `MVCI32.dll` with the real cable, without a car | Every driver call answers as expected |
 | Active tests, Customize, other cars, Techstream versions, cables or Macs | Not tested |
 
 The car sessions used an earlier hand-made install with the same Wine, driver code and Rosetta fix.
@@ -74,6 +75,22 @@ Start with reading codes and data before you write anything.
 
 Logs: `~/techstream-wine/techstream.log`, and `j2534_*.log` in `prefix/drive_c/users/Public/Documents/Techstream/ErrorReport`,
 which lists every driver call. Techstream deletes the old ones at the next start. They can contain your VIN.
+
+## Speed
+
+Techstream asks the car one thing at a time, so most of the waiting is the car answering, on Windows too. Two delays are not the car's,
+and [`scripts/hold-port.pl`](scripts/hold-port.pl) removes most of them while Techstream runs. Measured with the real cable:
+
+| | macOS default | With the helper |
+|---|---|---|
+| One question to the cable and its answer | 15.6 ms | 9.6 ms |
+| Closing the driver, which Techstream does often | 520 ms | 12 ms |
+
+- **The FT232R holds short replies back for 16 ms.** `ioctl(fd, IOSSDATALAT, &ms)` changes that. `ioss.h` says the value is in microseconds, but
+  Apple's FTDI driver passes it to the chip as it is, in **milliseconds** and one byte long: 2 gives 9.6 ms, and 1000 gives 231 ms.
+- **macOS takes about 510 ms to close a serial port**, but only for the last program that has it open. The helper keeps it open too.
+
+Counted over one real 145-second session, this should save about 12 seconds. It has not been timed in a car yet.
 
 ## Tire-pressure sensor ID registration
 

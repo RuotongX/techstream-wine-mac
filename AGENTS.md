@@ -30,6 +30,8 @@ Read [README.md](README.md) first. The scripts are short: read them before you r
 - **Kill the wineserver before starting Techstream in the sandbox.** Otherwise its processes join the old, unsandboxed one.
 - **Window screenshots of Wine may come out black** when taken remotely. Read the controls with `EnumChildWindows` from a small Windows program instead.
 - **Vehicle selection boxes fill only when dropped down.** Setting them by message without `CB_SHOWDROPDOWN` ends in a misleading `Fatal Error 0xC0040101`.
+- **Techstream opens the cable by itself when it starts.** A second program talking to the cable at that moment gets `malformed reply`. Test the driver with Techstream closed.
+- **Do not "correct" the 2 in `hold-port.pl` to 2000.** The unit is milliseconds, see *Speed* in the README.
 - **Replace a loaded DLL with `mv`, not `cp`.**
 - **A `j2534_*.log` reads like this:** `PTWriteMsgs` with `00 00 07 50 2a ...` is a request (CAN ID 750, address byte 2A), the next `PTReadMsgs` the answer.
   `7f xx 78` means "still working", not an error. Copy the logs before the next start.

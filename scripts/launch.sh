@@ -29,4 +29,6 @@ export MVCI_PORT=COM3 RMVCI_LOG='C:\users\Public\Documents\Techstream\ErrorRepor
 [ -s "$TSW_HOME/techstream.log" ] && mv -f "$TSW_HOME/techstream.log" "$TSW_HOME/techstream.prev.log"
 cd "$TS_ROOT/bin" || exit 1
 SB=(sandbox-exec -D HOME="$HOME" -f "$TSW_HOME/techstream.sb"); [ -n "$TSW_NETWORK" ] && SB=()
+# Runs until this process, which becomes caffeinate, ends.
+[ -e "$PORT" ] && /usr/bin/perl "$TSW_HOME/hold-port.pl" "$PORT" $$ > "$TSW_HOME/hold-port.log" 2>&1 &
 exec caffeinate -di "${SB[@]}" "$(command -v wine)" MainMenu.exe > "$TSW_HOME/techstream.log" 2>&1

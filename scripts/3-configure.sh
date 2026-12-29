@@ -25,6 +25,6 @@ wineserver -w
 say "Techstream.app"
 A="$TSW_HOME/Techstream.app"; rm -rf "$A"; mkdir -p "$A/Contents/MacOS"
 cp config/Info.plist "$A/Contents/Info.plist"
-cp config/techstream.sb scripts/common.sh "$TSW_HOME/"
+cp config/techstream.sb scripts/common.sh scripts/hold-port.pl "$TSW_HOME/"
 sed "s|@TSW_HOME@|$TSW_HOME|" scripts/launch.sh > "$A/Contents/MacOS/run"; chmod +x "$A/Contents/MacOS/run"
 say "Done. Plug in the cable and open $A (you can move it to /Applications)."
