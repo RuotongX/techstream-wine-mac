@@ -19,13 +19,14 @@ Using an AI agent? Point it at [AGENTS.md](AGENTS.md).
 
 | | Result |
 |---|---|
-| Lexus IS300h (AVE30, 2013), Mini-VCI cable, M1 MacBook Air, macOS 26.3 | Connects, reads trouble codes and live data |
+| Lexus IS300h (AVE30), Mini-VCI cable, M1 MacBook Air, macOS 26.3 | Connects, reads trouble codes and live data |
 | Tire-pressure sensor ID registration on that car | Works. It fails with this cable's own driver design, see [below](#tire-pressure-sensor-id-registration) |
-| These scripts, from nothing, with the Techstream 18.00.008 installer | Installs, starts, loads the driver |
+| These scripts, from nothing, with the Techstream 18.00.008 installer | Installs, loads the driver, reaches the main window and its registration dialog |
 | Active tests, Customize, other cars, Techstream versions, cables or Macs | Not tested |
 
 The car sessions used an earlier hand-made install with the same Wine, driver code and Rosetta fix.
-The scripted install has not been to a car yet. That is one car, one cable and one Mac: reports are welcome in the issues.
+The scripted install stops at the registration dialog (S314-01) until you enter your own key, so it has not been to a car yet.
+That is one car, one cable and one Mac: reports are welcome in the issues.
 
 ## Install
 
@@ -47,11 +48,11 @@ Everything goes into `~/techstream-wine` (set `TSW_HOME` to change that). To uni
 
 ## Use
 
-Plug in the cable and open `~/techstream-wine/Techstream.app`. The first start asks for region and language.
-Then connect the cable to the car, switch the ignition on and connect as usual.
+Plug in the cable and open `~/techstream-wine/Techstream.app`. The first start asks for region, language and dealer details
+(name, code and phone are required), then for your registration key. Then connect the cable to the car, switch the ignition on and connect as usual.
 
 The app blocks network access for Techstream and keeps it out of your personal folders.
-Start it with `open --env TSW_NETWORK=1 ~/techstream-wine/Techstream.app` if you need its online functions.
+Start it with `open --env TSW_NETWORK=1 ~/techstream-wine/Techstream.app` if you need its online functions, such as the registration page.
 
 **Do not use this for ECU reprogramming.** The cable's firmware breaks long messages, and an interrupted flash can brick an ECU.
 Start with reading codes and data before you write anything.
@@ -68,6 +69,7 @@ Start with reading codes and data before you write anything.
 | `The graphics driver is missing`, or vcredist returns 2 | Wine was started over ssh, without a desktop |
 | vcredist fails although it runs on the desktop | It unpacks to the drive with the most free space. `z:` must point to a writable folder, not `/` |
 | A .NET window at every start | Autostart entries of GTS DataSync. Step 3 removes them |
+| The driver finds no port: `failed to open port COM3` | The cable was plugged in after the start. Restart Techstream.app |
 | Techstream hangs | Open Techstream.app again and choose *Force restart* |
 
 Logs: `~/techstream-wine/techstream.log`, and `j2534_*.log` in `prefix/drive_c/users/Public/Documents/Techstream/ErrorReport`,
