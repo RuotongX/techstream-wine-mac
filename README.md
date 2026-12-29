@@ -1,7 +1,7 @@
 # Techstream on a Mac with Wine, no Windows needed
 
 Toyota/Lexus **Techstream** v18 running on an **Apple Silicon Mac** in **Wine**, talking to a car through a cheap
-**Mini-VCI / M-VCI J2534 cable** (FT232R, USB `0403:6001`, XHorse or clone). No Windows, no virtual machine, about 2.5 GB.
+**Mini-VCI / M-VCI J2534 cable** (FT232R, USB `0403:6001`, XHorse or clone). No Windows, no virtual machine, about 2 GB.
 
 It needs three things that are easy to miss:
 

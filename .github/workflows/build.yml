@@ -14,7 +14,7 @@ jobs:
       - run: sudo apt-get update -q && sudo apt-get install -yq gcc-mingw-w64-i686 gcc-mingw-w64-x86-64
       - run: bash build/wow64cpu.sh
       - run: bash build/mvci32.sh
-      - run: x86_64-w64-mingw32-gcc --version | head -1; i686-w64-mingw32-gcc -O1 -static -s -o out/rosetta_test.exe tools/rosetta_test.c
+      - run: x86_64-w64-mingw32-gcc --version | head -1; i686-w64-mingw32-gcc -O1 -static -s -Wl,--no-insert-timestamp -o out/rosetta_test.exe tools/rosetta_test.c
       - run: bash build/check.sh out
       - run: cd out && sha256sum MVCI32.dll wow64cpu.dll rosetta_test.exe > SHA256SUMS && cat SHA256SUMS
       - uses: actions/upload-artifact@v4
